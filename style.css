@@ -1,0 +1,134 @@
+/* Estilos inspirados na Netflix */
+/*
+  style.css
+  - Tema escuro por padrão com suporte a tema claro via `body[data-theme="light"]`.
+  - Variáveis CSS em :root para facilitar customização:
+      --bg, --panel, --muted, --accent, --text
+  - Seções abaixo organizam estrutura de layout (header, main, perfis, footer)
+  - Comentários explicam intenções de acessibilidade e comportamento JS esperado.
+*/
+:root{
+  /* cor de fundo principal */
+  --bg:#000000;
+  /* cor de painel secundário (não usada diretamente aqui) */
+  --panel:#141414;
+  /* cor de texto mais suave */
+  --muted:#8c8c8c;
+  /* cor de destaque/ação (vermelho Netflix) */
+  --accent:#b4b4b4;
+  /* cor do texto principal */
+  --text:#ffffff;
+}
+
+/* Garantir que o tamanho do box inclua padding/border no cálculo */
+*{box-sizing:border-box}
+
+/* Forçar alturas base para facilidade de layout */
+html,body{height:100%}
+
+body{
+  margin:0; /* remove margens padrão do navegador */
+  font-family: "Lora", serif; /* fontes de sistema */
+ background:linear-gradient(180deg,var(--bg) 100%, #ffffff 100%);/* gradiente sutil para profundidade */
+  color:var(--text); /* cor do texto principal */
+  -webkit-font-smoothing:antialiased; /* melhora renderização em WebKit */
+  -moz-osx-font-smoothing:grayscale; /* melhora renderização no Firefox/mac */
+  display:flex; /* usar flex para estruturar header/main/footer */
+  flex-direction:column; /* empilhar verticalmente */
+  min-height:100vh; /* garantir que ocupe toda a altura da viewport */
+}
+
+/* Header */
+header{padding:48px 24px 16px} /* espaçamento interno do topo */
+header h1{
+  margin:2; /* remover margem padrão do h1 */
+  font-size:3rem; /* tamanho do título */
+  letter-spacing:0.4px; /* espaçamento entre letras para legibilidade */
+  color:var(--text); /* cor do título */
+}
+
+/* Main central */
+main{flex:1; /* ocupar espaço restante */ display:flex; align-items:flex-start; justify-content:center; padding:16px}
+
+/* Container de perfis */
+.profiles{width:100%; max-width:980px} /* largura máxima para centralizar conteúdo */
+.profiles ul{
+  margin-top: 5rem;
+  list-style:none; /* remove marcadores da lista */
+  margin:40px 0 0; /* margem superior */
+  padding:0; /* remove padding padrão */
+  display:grid; /* usar grid para layout responsivo */
+  grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); /* colunas responsivas */
+  gap:22px; /* espaçamento entre itens */
+}
+
+.profile{
+  display:flex; /* centraliza o conteúdo do item */
+  align-items:center; /* alinha verticalmente */
+  justify-content:center; /* alinha horizontalmente */
+}
+.profile figure{
+  margin:0; /* remove margem do figure */
+  text-align:center; /* centraliza textos dentro do figure */
+  cursor:pointer; /* indicar que é clicável */
+  width:160px; /* largura fixa do bloco do perfil */
+}
+.profile img{
+  width:160px; /* largura da imagem */
+  height:160px; /* altura da imagem */
+  object-fit:cover; /* cobre o box sem distorcer */
+  border-radius:8px; /* cantos arredondados */
+  display:block; /* evita espaços em linha */
+  
+  transition:transform .18s ease, box-shadow .18s ease; /* animação suave ao hover */
+  
+}
+.profile:hover img,
+.profile:focus-within img{
+  transform:translateY(-6px) scale(1.02); /* eleva e aumenta levemente a imagem */
+  box-shadow:0 18px 32px rgb(128, 12, 12); /* sombra maior no hover */
+  border-color:rgba(233,9,20,0.12); /* borda suave vermelha no hover */
+}
+
+.profile figcaption{
+  margin-top:10px; /* espaço entre imagem e legenda */
+  color:var(--muted); /* cor mais suave para o nome */
+  font-weight:600; /* peso do texto */
+}
+
+footer{
+  padding:20px 24px; /* espaçamento interno */
+  text-align:center; /* centraliza o texto do rodapé */
+  color:var(--muted); /* cor suave */
+  font-size:0.95rem; /* tamanho levemente reduzido */
+}
+
+
+/* Responsividade: ajustes para telas pequenas */
+@media (max-width:520px){
+  header{padding:32px 16px} /* reduzir padding no mobile */
+  .profile img{width:120px; height:120px} /* imagens menores */
+  .profile figure{width:120px} /* reduzir largura do bloco */
+}
+
+/* Light theme overrides: aplica quando `body` tem `data-theme="light"` */
+body[data-theme="light"]{
+  --bg:#ffffff; /* fundo claro */
+  --panel:#ffffff; /* painel/containers claros */
+  --muted:#000000; /* texto secundário mais escuro */
+  --accent:#00000098; /* mantém o accent */
+  --text:#111111; /* texto principal escuro */
+}
+
+/* Perfil selecionado/ativo */
+.profile.active img{
+  border-color:var(--accent); /* destaca com a cor de ação */
+  transform:translateY(-6px) scale(1.02);
+
+.profile.active figcaption{ color:var(--text); }
+
+/* Acessibilidade e notas:
+   - :focus-within é usado para visibilidade ao focar elementos filhos
+   - `tabindex` e atributos ARIA no HTML complementam os estilos visuais
+   - sombras e bordas foram calibradas para manter contraste legível
+*/

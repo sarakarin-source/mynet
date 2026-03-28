@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!--
+                Página de seleção de perfis
+                Estrutura:
+                - header: título e controles (ex: alternador de tema)
+                - main > section.profiles: lista não-ordenada (`ul`) contendo itens
+                    que por sua vez contêm listas ordenadas (`ol`) com os perfis.
+                - cada perfil é um `li.profile` contendo `figure > img + figcaption`.
+                Observações: adicionamos atributos `data-profile` e `tabindex` para
+                identificação e acessibilidade, e usamos <a> apenas para navegação.
+        -->
+    <header>
+        <h1 id="page-title">Quem está assistindo?</h1>
+    
+    </header>
+        <main>
+            <!-- Botão que alterna entre tema claro/escuro. Atributos ARIA ajudam leitores de tela. -->
+            <button id="theme-toggle" aria-pressed="false" aria-label="Alternar tema">Ativar modo claro</button>
+        <section class="profiles" aria-labelledby="page-title">
+            <ul>
+            
+        
+                <li>
+                    <ol>
+                        <!--
+                            Item de perfil:
+                            - `data-profile`: rótulo legível usado para persistência em localStorage
+                            - `tabindex="0"`: torna o item focável por teclado
+                            - imagem dentro de <a> permite navegação ao selecionar o perfil
+                        -->
+                        <li class="profile" data-profile="Sara" tabindex="0">
+                            <figure>
+                                <a href="catalogo/catalogo.html">
+                                    <img src="assests/perfil-1.jpg" alt="Um herói steampunk trajando armadura de latão e manômetros observa uma cidade industrial vitoriana repleta de dirigíveis, chaminés e luz dourada.">
+                                    <figcaption>Sara</figcaption>
+                                </a>
+                            </figure>
+                        </li>
+                    </ol>
+                </li>
+                <li>
+                    <ol>
+                    
+                            <li class="profile" data-profile="Karina" tabindex="0">
+                            <figure>
+                                <a href="catalogo/catalogo.html">
+                                    <img src="assests/perfil-2.jpg" alt="Retrato de rosto e ombros de uma mulher de meia-idade, com cabelos castanhos presos e vestindo um casaco preto. Ela tem um sorriso sutil e olha para a direita, em um ambiente desfocado e bem iluminado.">
+                                    <figcaption>Karina</figcaption>
+                                </a>
+
+                            </figure>
+                        </li>
+                    </ol>
+                </li>
+                <li>
+                    <ol>
+                            <li class="profile" data-profile="maya" tabindex="0">
+                            <figure>
+                                <a href="catalogo/catalogo.html">
+                                     <img src="assests/perfil-3.jpg" alt="Retrato de rosto e ombros de uma mulher de meia-idade, com cabelos castanhos presos e vestindo um casaco preto. Ela tem um sorriso sutil e olha para a direita, em um ambiente desfocado e bem iluminado.">
+                                    <figcaption>maya</figcaption>
+                                 </a>
+
+                            </figure>
+                        </li>
+                    </ol>
+                </li>
+                <li>
+                    <ol>
+                            <li class="profile" data-profile="ryan" tabindex="0">
+                            <figure>
+                                <a href="catalogo/catalogo.html">
+                                     <img src="assests/perfil-4.jpg" alt="Retrato de rosto e ombros de uma mulher de meia-idade, com cabelos castanhos presos e vestindo um casaco preto. Ela tem um sorriso sutil e olha para a direita, em um ambiente desfocado e bem iluminado.">
+                                     <figcaption>ryan</figcaption>
+                                 </a>  
+                            </figure>
+                        </li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+    </main>
+        <script src="script.js"></script>
+    <footer>
+        <p>Escolha um perfil para continuar.</p>
+    </footer>
+</body>
